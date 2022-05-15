@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "product-grid": {
+      "type": "collection-caramel-creams",
+      "settings": {
+        "show_desc": true,
+        "grid": 4,
+        "rows": 18,
+        "page": "scroll"
+      }
+    }
+  },
+  "order": [
+    "product-grid"
+  ]
+}
