@@ -289,36 +289,35 @@
             <script src="{{ 'share.js' | asset_url }}" defer="defer"></script>
           {%- when 'variant_picker' -%}
             {%- unless product.has_only_default_variant -%}
-              {%- if block.settings.picker_type == 'button' -%}
                 <variant-radios class="no-js-hidden product-detail__variants" data-section="{{ section.id }}" data-url="{{ product.url }}" {{ block.shopify_attributes }}>
                   {%- for option in product.options_with_values -%}
                     {% assign optionName = option.name | downcase %}
                     {% assign is_size = false %}
-                    {% if optionName == 'decade' %}
+                    {% if optionName == 'size' %}
                       {% assign is_size = true %}
                     {% endif %}
-                      <fieldset class="js product-form__input{% if is_size %} product-detail__swatch-order{% endif %}">
+                      <fieldset class="js product-form__input{% if optionName == 'decade' %} product-detail__swatch-order{% elsif is_size %} product-form__option-size{% else %} product-form__option-other{% endif %}">
                         <legend class="form__label">Choose a {{ option.name }}<span style="color: #AC1229"> *</span></legend>
-                        {% if is_size %}
+                        {% unless is_size %}
                           <div class="product-swatch__label">
                             <span class="js-option-label" id="option-name-{{ product.id }}"></span>
                             <span>
                               {% render 'icon-caret' %}
                             </span>
                           </div>
-                        {% endif %}
-                        <div class="{% if is_size %}product-form__swatch-dropdown{% else %} product-form__swatch-size{% endif %}">
+                        {% endunless %}
+                        <div class="{% if is_size %}product-form__swatch-size{% else %} product-form__swatch-dropdown{% endif %}">
                           {%- for value in option.values -%}
                             <input type="radio" id="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}"
                                   name="{{ option.name }}"
                                   value="{{ value | escape }}"
                                   form="{{ product_form_id }}"
-                                  {% if is_size %} class="js-variant-input" {% endif %}
+                                  {% unless is_size %} class="js-variant-input" {% endunless %}
                                   {% if option.selected_value == value %}checked{% endif %}
                             >
-                            <label {% if is_size %}class="js-variant-item{% if option.selected_value == value %} js-variant-active{% endif %}"{% endif %} for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}">
+                            <label {% if is_size %}class="js-variant-active{% if option.selected_value == value %} js-variant-item{% endif %}"{% endif %} for="{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}">
                               {% if value contains 'decade gift box' %}
-                                {{ value | split: 'decade gift box' }}
+                                {{ value | downcase | split: 'decade gift box' }}
                               {% else %}
                                 {{ value }}
                               {% endif %}
@@ -331,35 +330,6 @@
                     {{ product.variants | json }}
                   </script>
                 </variant-radios>
-              {%- else -%}
-                <variant-selects class="no-js-hidden" data-section="{{ section.id }}" data-url="{{ product.url }}" {{ block.shopify_attributes }}>
-                  {%- for option in product.options_with_values -%}
-                    <div class="product-form__input product-form__input--dropdown">
-                      <label class="form__label" for="Option-{{ section.id }}-{{ forloop.index0 }}">
-                        {{ option.name }}
-                      </label>
-                      <div class="select">
-                        <select id="Option-{{ section.id }}-{{ forloop.index0 }}"
-                          class="select__select"
-                          name="options[{{ option.name | escape }}]"
-                          form="{{ product_form_id }}"
-                        >
-                          {%- for value in option.values -%}
-                            <option value="{{ value | escape }}" {% if option.selected_value == value %}selected="selected"{% endif %}>
-                              {{ value }}
-                            </option>
-                          {%- endfor -%}
-                        </select>
-                        {% render 'icon-caret' %}
-                      </div>
-                    </div>
-                  {%- endfor -%}
-
-                  <script type="application/json">
-                    {{ product.variants | json }}
-                  </script>
-                </variant-selects>
-              {%- endif -%}
             {%- endunless -%}
 
             <noscript class="product-form__noscript-wrapper-{{ section.id }}">
@@ -400,7 +370,20 @@
                   <!-- Begin ReCharge code -->
                   {% if product.available %}{% render 'subscription-product' with product as product %}{% endif %}
                   <!-- End ReCharge code -->
-                  <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}" disabled>
+                  {% if section.settings.enable %}
+                    {% if section.settings.optional_extras != blank %}
+                      <div class="product-optional-extras">
+                        <div class="product-optional-extras__title">Optional Extras:</div>
+                        <select id="optional-extra" class="unstyled" name="id[]">
+                          {% comment %} Check for the ajax cart to see if a variant was selected {% endcomment %}
+                          <option selected data-variant-id="blank">Remember When Booklet</option>
+                          {% comment %} Options are populated by ajax call after page loaded {% endcomment %}
+                        </select>
+                      </div>
+                    {% endif %}
+                  {% endif %}
+
+                  <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
                   <div class="product-form__buttons">
                     <div class="product-form__group">
                       <div class="product-form__quantity{% if settings.inputs_shadow_vertical_offset != 0 and settings.inputs_shadow_vertical_offset < 0 %} product-form__quantity-top{% endif %}" {{ block.shopify_attributes }}>
@@ -424,7 +407,6 @@
                         </quantity-input>
                       </div>
                       <button
-                        data-add-to-cart
                         type="submit"
                         name="add"
                         class="product-form__submit button button--full-width {% if block.settings.show_dynamic_checkout and product.selling_plan_groups == empty %}button--primary{% endif %}"
@@ -631,7 +613,6 @@
     document.querySelector('#Variants-{{ section.id }}').addEventListener('change', function(event) {
       hiddenInput.value = event.currentTarget.value;
     });
-
   });
 
 
@@ -659,6 +640,27 @@
         swiper: swiper,
       },
     });
+
+    {% if section.settings.enable %}
+      {% if section.settings.optional_extras != blank %}
+        const option = document.querySelector('#optional-extra');
+        let output = '';
+        let url = '/collections/{{ section.settings.optional_extras }}/products.json?limit=1000';
+        fetch(url)
+          .then(response => response.json())
+          .then(function(data) {
+            const product = data.products;
+            output += "<option selected data-variant-id='blank'>Remember When Booklet</option>";
+            product.map(function(item) {
+              output += "<option value='" + item.variants[0].id + "'>"+ item.title.split(/[ - ]+/).pop() + " + $" + item.variants[0].price + "</option>";
+            });
+            option.innerHTML = output;
+          })
+          .catch((error) => {
+            console.error('Error:', error);
+          });
+      {% endif %}
+    {% endif %}
   });
 </script>
 
@@ -770,25 +772,7 @@
     {
       "type": "variant_picker",
       "name": "t:sections.main-product.blocks.variant_picker.name",
-      "limit": 1,
-      "settings": [
-        {
-          "type": "select",
-          "id": "picker_type",
-          "options": [
-            {
-              "value": "dropdown",
-              "label": "t:sections.main-product.blocks.variant_picker.settings.picker_type.options__1.label"
-            },
-            {
-              "value": "button",
-              "label": "t:sections.main-product.blocks.variant_picker.settings.picker_type.options__2.label"
-            }
-          ],
-          "default": "button",
-          "label": "t:sections.main-product.blocks.variant_picker.settings.picker_type.label"
-        }
-      ]
+      "limit": 1
     },
     {
       "type": "buy_buttons",
@@ -1219,6 +1203,25 @@
       "id": "enable_video_looping",
       "default": false,
       "label": "t:sections.main-product.settings.enable_video_looping.label"
+    },
+    {
+      "type": "header",
+      "content": "Remember When Booklets"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable",
+      "label": "Enable",
+      "default": true
+    },
+    {
+      "type": "paragraph",
+      "content": "Select a collection below that contains the Remember When booklets to be shown. Note that only the default/first variant will be used as there is no support for multi-selection."
+    },
+    {
+      "type": "collection",
+      "id": "optional_extras",
+      "label": "Select the collection that contains your optional extra products."
     }
   ]
 }
