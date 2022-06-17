@@ -35,7 +35,6 @@
         "variant_picker": {
           "type": "variant_picker",
           "settings": {
-            "picker_type": "button"
           }
         },
         "buy_buttons": {
@@ -72,50 +71,15 @@
       ],
       "settings": {
         "enable_sticky_info": true,
+        "show_desc": true,
+        "image_meta": "shopify:\/\/shop_images\/imgage_text.png",
         "gallery_layout": "stacked",
         "media_size": "large",
         "mobile_thumbnails": "hide",
         "hide_variants": true,
-        "enable_video_looping": false
-      }
-    },
-    "image-with-text": {
-      "type": "image-with-text",
-      "blocks": {
-        "image-with-text-0": {
-          "type": "heading",
-          "settings": {
-            "heading": "What’s in the 2lb 1950s decade box?"
-          }
-        },
-        "image-with-text-1": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Our 2lb assortment is jammed with over 35 pieces of candy! Each box includes 12 or more full-size candies in a colorful gift box that measures 9.5 x 7 x 3 inches. Please keep in mind that these are typical lists. The actual candy you receive may vary according to availability from our suppliers.<\/p>",
-            "text_style": "body"
-          }
-        }
-      },
-      "block_order": [
-        "image-with-text-0",
-        "image-with-text-1"
-      ],
-      "settings": {
-        "image": "shopify:\/\/shop_images\/imgage_text.png",
-        "image_width": 485,
-        "box_text_width": 455,
-        "layout": "image_first",
-        "desktop_content_position": "top",
-        "desktop_content_alignment": "left",
-        "mobile_content_alignment": "left",
-        "padding_top": 90,
-        "padding_bottom": 140,
-        "padding_top_mb": 60,
-        "padding_bottom_mb": 64,
-        "show_bottom": true,
-        "column_1": "<p>Atomic Fire Balls<br\/>BB Bats<br\/>Beechies Gum <br\/>Bit-O-Honey <br\/>Bonomo's Turkish Taffy<br\/>Bubble Yum <br\/>Candy Buttons on paper tape <br\/>Candy Cigarettes <br\/>Candy Necklace <br\/>Charleston Chews <br\/>Chick-o-Stick <br\/>Chuckles <br\/>Clark Bar Jr <\/p>",
-        "column_2": "<p>Dots<br\/>Dubble Bubble Gum<br\/>Gobstoppers<br\/>Jawbreakers<br\/>Kits Taffy<br\/>Laffy Taffy<br\/>Lemonheads<br\/>Lik-M-Aid Fun Dip<br\/>Necco Wafers<br\/>Now & Laters<br\/>Oh Henry<br\/>Peanut Butter Bars<br\/>Pop Rocks<\/p>",
-        "column_3": "<p>Root Beer Barrels<br\/>Saf-T-Pops<br\/>Smarties<br\/>Sour Patch Kids<br\/>Spearmint Gum<br\/>Stick Candy<br\/>Sugar Daddy<br\/>Swedish Fish<br\/>Tootsie Pops<br\/>Tootsie RollWarheads<br\/>Wax LipsZotz<\/p>"
+        "enable_video_looping": false,
+        "enable": true,
+        "optional_extras": "candy-gifts-cg-remember-when"
       }
     },
     "16518009138973d5b1": {
@@ -179,7 +143,6 @@
         "svg_bg_top": "<svg width=\"1440\" height=\"222\" viewbox=\"0 0 1440 222\" fill=\"none\" xmlns=\"http:\/\/www.w3.org\/2000\/svg\"> <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M1.94078e-05 222H1440V61.3982C1199.94 167.978 959.885 114.727 719.827 61.475C479.885 8.24888 239.942 -44.9773 5.36761e-06 61.3983L1.94078e-05 222Z\" fill=\"#F1F3F3\"><\/path> <\/svg>",
         "svg_bg_bottom": "<svg width=\"1440\" height=\"222\" viewbox=\"0 0 1440 222\" fill=\"none\" xmlns=\"http:\/\/www.w3.org\/2000\/svg\"> <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M1440 -6.3635e-05L2.47755e-05 -0.000189524L1.07352e-05 160.602C240.058 54.0214 480.115 107.273 720.173 160.525C960.115 213.751 1200.06 266.977 1440 160.602L1440 -6.3635e-05Z\" fill=\"#F1F3F3\"><\/path> <\/svg>",
         "show_view_all": false,
-        "image_ratio": "adapt",
         "columns_mobile": "2",
         "swipe_on_mobile": false,
         "padding_top": 0,
@@ -194,8 +157,7 @@
         "165085778836ad72b0-0": {
           "type": "select",
           "settings": {
-            "image": "shopify:\/\/shop_images\/Rectangle_92.png",
-            "button_link": "\/",
+            "product": "",
             "button_label": "shop candy buttons",
             "content_review": "<p>When my 2 sisters and I were young, back in the late 50’s, our Dad would take us to the neighborhood playground. When we were playing in the sandbox, Dad would toss coins into the sand when we weren’t looking. We really thought we were finding lost treasure! <\/p>",
             "reviewer": "Brian",
@@ -206,8 +168,7 @@
         "165085778836ad72b0-1": {
           "type": "select",
           "settings": {
-            "image": "shopify:\/\/shop_images\/Rectangle_92.png",
-            "button_link": "\/",
+            "product": "",
             "button_label": "shop candy buttons",
             "content_review": "<p>When my 2 sisters and I were young, back in the late 50’s, our Dad would take us to the neighborhood playground. When we were playing in the sandbox, Dad would toss coins into the sand when we weren’t looking. We really thought we were finding lost treasure! <\/p>",
             "reviewer": "Brian",
@@ -218,8 +179,7 @@
         "165085778836ad72b0-2": {
           "type": "select",
           "settings": {
-            "image": "shopify:\/\/shop_images\/Rectangle_92.png",
-            "button_link": "\/",
+            "product": "",
             "button_label": "shop candy buttons",
             "content_review": "<p>When my 2 sisters and I were young, back in the late 50’s, our Dad would take us to the neighborhood playground. When we were playing in the sandbox, Dad would toss coins into the sand when we weren’t looking. We really thought we were finding lost treasure! <\/p>",
             "reviewer": "Brian",
@@ -309,7 +269,6 @@
   },
   "order": [
     "main",
-    "image-with-text",
     "16518009138973d5b1",
     "1650857688b2ff975d",
     "165085778823b445b7",
