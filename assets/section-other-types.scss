@@ -64,7 +64,7 @@
 }
 
 .other-types_item {
-    padding: 55px 0;
+    padding: 40px 0;
 
     &__title {
         font-family: var(--font-default);
@@ -87,11 +87,10 @@
     }
 
     &__media {
-        padding-top: 100%;
+        padding-top: 50%;
         position: relative;
-        border: 1px solid rgba(var(--color-foreground), 0.2);
-
-        img {
+        margin-bottom: 40px;
+        img{
             object-fit: contain;
         }
     }
